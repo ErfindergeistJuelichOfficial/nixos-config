@@ -43,16 +43,6 @@
     };
   };
 
-  system.autoUpgrade = {
-    enable = true;
-    flake = "github:ErfindergeistJuelichOfficial/nixos-config#${config.networking.hostName}";
-    flags = [
-      "--no-write-lock-file"
-    ];
-    allowReboot = true;
-    dates = "daily";
-  };
-
   networking.nftables.enable = true;
   networking.firewall = {
     trustedInterfaces = [ "tailscale0"];
