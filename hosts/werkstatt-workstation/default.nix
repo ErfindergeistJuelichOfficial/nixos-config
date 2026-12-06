@@ -163,7 +163,7 @@
   };
 
   services.kanidm = {
-    package = pkgs.kanidm_1_11;
+    package = pkgs.kanidm_1_12;
     client.enable = true;
     client.settings.uri = "https://auth.erfindergeist.org";
     unix.enable = true;

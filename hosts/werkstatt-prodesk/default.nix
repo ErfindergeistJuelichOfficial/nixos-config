@@ -43,16 +43,6 @@
     };
   };
 
-  system.autoUpgrade = {
-    enable = true;
-    flake = "github:ErfindergeistJuelichOfficial/nixos-config#${config.networking.hostName}";
-    flags = [
-      "--no-write-lock-file"
-    ];
-    allowReboot = true;
-    dates = "daily";
-  };
-
   networking.nftables.enable = true;
   networking.firewall = {
     trustedInterfaces = [ "tailscale0"];
@@ -114,7 +104,7 @@
 
   services.kanidm = {
     server.enable = true;
-    package = pkgs.kanidm_1_11;
+    package = pkgs.kanidm_1_12;
     server.settings = {
       domain = "auth.erfindergeist.org";
       origin = "https://auth.erfindergeist.org";
