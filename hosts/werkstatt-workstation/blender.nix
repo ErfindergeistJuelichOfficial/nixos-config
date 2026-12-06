@@ -7,6 +7,8 @@ let
     hash = "sha256-bL8x9AMHbQKX0e3pLDrlzndY5xUD1ApKBPaRCTHn45Q=";
   };
 
+  # Needs mcp<2 (uses mcp.server.fastmcp, removed in mcp 2); nixpkgs ships mcp 2.x as `mcp`
+  # and keeps 1.x as `mcp_1`. Upstream (2.5.0) still pins mcp<2.
   mcp-for-blender = pkgs.python3Packages.buildPythonApplication {
     pname = "mcp-for-blender";
     version = "2.1.9";
@@ -14,7 +16,7 @@ let
     inherit src;
 
     build-system = with pkgs.python3Packages; [ setuptools ];
-    dependencies = with pkgs.python3Packages; [ mcp httpx ];
+    dependencies = with pkgs.python3Packages; [ mcp_1 httpx ];
 
     doCheck = false;
     pythonImportsCheck = [ "blender_mcp" ];

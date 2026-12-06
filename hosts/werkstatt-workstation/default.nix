@@ -203,6 +203,8 @@
     orca-slicer
     podman-compose
     prusa-slicer
+    # Converts PrusaSlicer .sl1 exports for the resin printer (Anycubic Photon Mono 4K).
+    uvtools
     rpi-imager
     smartmontools
     thonny
