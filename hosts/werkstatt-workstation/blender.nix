@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, pkgsStable, ... }:
 let
   src = pkgs.fetchFromGitHub {
     owner = "ahujasid";
@@ -7,14 +7,16 @@ let
     hash = "sha256-bL8x9AMHbQKX0e3pLDrlzndY5xUD1ApKBPaRCTHn45Q=";
   };
 
-  mcp-for-blender = pkgs.python3Packages.buildPythonApplication {
+  # Built from stable nixpkgs: it needs mcp<2 (uses mcp.server.fastmcp, removed in mcp 2),
+  # unstable ships mcp 2.x. Upstream (2.5.0) still pins mcp<2.
+  mcp-for-blender = pkgsStable.python3Packages.buildPythonApplication {
     pname = "mcp-for-blender";
     version = "2.1.9";
     pyproject = true;
     inherit src;
 
-    build-system = with pkgs.python3Packages; [ setuptools ];
-    dependencies = with pkgs.python3Packages; [ mcp httpx ];
+    build-system = with pkgsStable.python3Packages; [ setuptools ];
+    dependencies = with pkgsStable.python3Packages; [ mcp httpx ];
 
     doCheck = false;
     pythonImportsCheck = [ "blender_mcp" ];
