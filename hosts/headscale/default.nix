@@ -208,6 +208,7 @@ in
               respond /robots.txt 200 {
                 body "User-agent: *
               Allow: /
+              Sitemap: https://docs.erfindergeist.org/api/shares.sitemap?id=wiki
               "
               }
               reverse_proxy http://werkstatt-prodesk:3000 {
