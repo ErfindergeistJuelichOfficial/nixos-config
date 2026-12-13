@@ -204,6 +204,12 @@ in
           # outline
           ":8003" = {
             extraConfig = ''
+              # Outline hardcodes "Disallow: /" for self-hosted instances
+              respond /robots.txt 200 {
+                body "User-agent: *
+              Allow: /
+              "
+              }
               reverse_proxy http://werkstatt-prodesk:3000 {
                 header_up X-Forwarded-Proto https
               }
