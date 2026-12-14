@@ -204,6 +204,13 @@ in
           # outline
           ":8003" = {
             extraConfig = ''
+              # Outline hardcodes "Disallow: /" for self-hosted instances
+              respond /robots.txt 200 {
+                body "User-agent: *
+              Allow: /
+              Sitemap: https://docs.erfindergeist.org/api/shares.sitemap?id=wiki
+              "
+              }
               reverse_proxy http://werkstatt-prodesk:3000 {
                 header_up X-Forwarded-Proto https
               }
