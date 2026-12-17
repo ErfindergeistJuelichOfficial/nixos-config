@@ -30,6 +30,10 @@ ssh root@werkstatt-workstation            # = 100.64.0.19, MagicDNS: werkstatt-w
   `PasswordAuthentication = false` und es sind keine Keys hinterlegt.
 - Desktop-Benutzer ist `erfindergeist` (GNOME). Vor Dingen, die die Sitzung stören
   könnten, mit `loginctl list-sessions` schauen, ob jemand angemeldet ist.
+- Port 22 läuft in einen Timeout, `tailscale ping` antwortet aber, und `tailscale status` zeigt `rx 0`?
+  Dann kommt kein WireGuard-Handshake zustande. Prüfen mit `tailscale ping --tsmp 100.64.0.19`.
+  Ursache war schon ein Tailscale-Client, der neuer ist, als Headscale kennt
+  (Headscale-Version: `curl https://headscale.erfindergeist.org/version`).
 
 ## Config auf der Workstation bauen
 
@@ -50,7 +54,8 @@ ssh root@werkstatt-workstation "cd /root/nixos-config && nixos-rebuild switch --
   `git checkout -- . && git pull`, sobald der Nutzer gepusht hat.
 - Lange Builds (z. B. CUDA-Pakete) mit `systemd-run --unit=nixos-build --working-directory=/root/nixos-config --property=Environment=PATH=/run/current-system/sw/bin nixos-rebuild build ...`
   starten, damit sie einen SSH-Abbruch überleben. Status: `journalctl -u nixos-build`.
-- Platz freigeben ohne Generationen zu löschen: `nix-store --gc`.
+- Die Systemplatte läuft bei großen Updates (CUDA) voll. Vorher `df -h /` prüfen.
+  Platz freigeben ohne Generationen zu löschen: `nix-store --gc`.
   `nix.gc` läuft zusätzlich wöchentlich mit `--delete-older-than 30d`.
 - Rollback: `nixos-rebuild switch --rollback`.
 

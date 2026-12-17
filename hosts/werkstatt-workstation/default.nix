@@ -199,10 +199,13 @@
     neovim
     nvtop
     # openscad itself is still the 2021.01 release; unstable has the much faster Manifold backend.
-    openscad-unstable
+    # Tests off: the camera/render tests fail in the build sandbox (2026-11 snapshot), the program itself builds.
+    (openscad-unstable.overrideAttrs { doCheck = false; })
     orca-slicer
     podman-compose
     prusa-slicer
+    # Converts PrusaSlicer .sl1 exports for the resin printer (Anycubic Photon Mono 4K).
+    uvtools
     rpi-imager
     smartmontools
     thonny

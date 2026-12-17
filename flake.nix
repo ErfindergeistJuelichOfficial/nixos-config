@@ -31,6 +31,8 @@
       };
       werkstatt-workstation = nixpkgs-unstable.lib.nixosSystem {
         system = "x86_64-linux";
+        # For single packages that break on unstable (see blender.nix).
+        specialArgs.pkgsStable = nixpkgs.legacyPackages.x86_64-linux;
         modules = [
           sops-nix.nixosModules.sops
           ./modules
