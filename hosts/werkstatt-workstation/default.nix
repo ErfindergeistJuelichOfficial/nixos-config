@@ -197,7 +197,7 @@
     meshlab
     ncdu
     neovim
-    nvtopPackages.nvidia
+    nvtop
     # openscad itself is still the 2021.01 release; unstable has the much faster Manifold backend.
     openscad-unstable
     orca-slicer

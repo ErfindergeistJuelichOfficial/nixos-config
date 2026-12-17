@@ -3,19 +3,15 @@
   config = let
     hostname = "cloud.erfindergeist.org";
   in {
-    sops.secrets."nextcloud/adminPass" = {};
-    sops.templates."adminPassFile".content = config.sops.placeholder."nextcloud/adminPass";
     services.nextcloud = {
       enable = true;
 
       # Need to manually increment with every major upgrade.
-      package = pkgs.nextcloud34;
+      package = pkgs.nextcloud35;
 
 
       config = {
         dbtype = "pgsql";
-        adminuser = "verein";
-        adminpassFile = config.sops.templates."adminPassFile".path;
       };
 
       caching.redis = true;
