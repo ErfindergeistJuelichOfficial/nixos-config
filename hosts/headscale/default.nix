@@ -34,16 +34,6 @@ in
     hashedPassword = "$y$j9T$7dv8qVL38F7IH4/EC1kFm.$GgcMyys4dUV9oBlODIgxgAT2c7RO/1/ib3QTVoCTeC4";
   };
 
-  system.autoUpgrade = {
-    enable = true;
-    flake = "github:ErfindergeistJuelichOfficial/nixos-config#headscale";
-    flags = [
-      "--no-write-lock-file"
-    ];
-    allowReboot = true;
-    dates = "daily";
-  };
-
   # do not use DHCP, as dashserv provisions IPs using cloud-init (see service below)
   networking.useDHCP = pkgs.lib.mkForce false;
   networking.nftables.enable = true;
