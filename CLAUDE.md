@@ -69,7 +69,8 @@ ssh root@werkstatt-workstation "cd /root/nixos-config && nixos-rebuild switch --
   - `ata-Intenso_SSD_Sata_III_2026071600272`: 120 GB, ext4, Label `daten`, eingehängt
     unter `/data` (`storage.nix`). ComfyUI nutzt `/data/comfyui` direkt, Ollama per
     Bind-Mount `/data/ollama` → `/var/lib/private/ollama` (Ollama nutzt
-    `DynamicUser`, `/var/lib/ollama` ist nur ein Link). Alles `nofail`, die Dienste haben
+    `DynamicUser`, `/var/lib/ollama` ist nur ein Link). Podman-Images (rootful, ComfyUI ~25 GB)
+    liegen unter `/data/containers/storage` (`graphroot`). Alles `nofail`, die Dienste haben
     `RequiresMountsFor`. Beim Kopieren von Ollama-Daten `rsync --numeric-ids` verwenden.
 - **Ollama** (`llama.nix`): Port 11434, `OLLAMA_CONTEXT_LENGTH = 32768` (Standard 4096 war
   zu klein für opencode). Modelle aus `loadModels`.

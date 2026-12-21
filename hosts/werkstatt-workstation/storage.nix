@@ -19,4 +19,8 @@ in
   };
 
   systemd.services.ollama.unitConfig.RequiresMountsFor = "/var/lib/private/ollama";
+
+  # Rootful podman images (ComfyUI image ~25 GB) live on the data SSD to keep / free
+  # for nix store updates (CUDA). podman-comfyui already has RequiresMountsFor /data/comfyui.
+  virtualisation.containers.storage.rootful.settings.storage.graphroot = "${dataDir}/containers/storage";
 }
