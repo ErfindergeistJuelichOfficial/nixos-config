@@ -30,6 +30,10 @@ ssh root@werkstatt-workstation            # = 100.64.0.19, MagicDNS: werkstatt-w
   `PasswordAuthentication = false` und es sind keine Keys hinterlegt.
 - Desktop-Benutzer ist `erfindergeist` (GNOME). Vor Dingen, die die Sitzung stören
   könnten, mit `loginctl list-sessions` schauen, ob jemand angemeldet ist.
+- Port 22 läuft in einen Timeout, `tailscale ping` antwortet aber, und `tailscale status` zeigt `rx 0`?
+  Dann kommt kein WireGuard-Handshake zustande. Prüfen mit `tailscale ping --tsmp 100.64.0.19`.
+  Ursache war schon ein Tailscale-Client, der neuer ist, als Headscale kennt
+  (Headscale-Version: `curl https://headscale.erfindergeist.org/version`).
 
 ## Config auf der Workstation bauen
 
@@ -50,7 +54,8 @@ ssh root@werkstatt-workstation "cd /root/nixos-config && nixos-rebuild switch --
   `git checkout -- . && git pull`, sobald der Nutzer gepusht hat.
 - Lange Builds (z. B. CUDA-Pakete) mit `systemd-run --unit=nixos-build --working-directory=/root/nixos-config --property=Environment=PATH=/run/current-system/sw/bin nixos-rebuild build ...`
   starten, damit sie einen SSH-Abbruch überleben. Status: `journalctl -u nixos-build`.
-- Platz freigeben ohne Generationen zu löschen: `nix-store --gc`.
+- Die Systemplatte läuft bei großen Updates (CUDA) voll. Vorher `df -h /` prüfen.
+  Platz freigeben ohne Generationen zu löschen: `nix-store --gc`.
   `nix.gc` läuft zusätzlich wöchentlich mit `--delete-older-than 30d`.
 - Rollback: `nixos-rebuild switch --rollback`.
 
@@ -64,7 +69,8 @@ ssh root@werkstatt-workstation "cd /root/nixos-config && nixos-rebuild switch --
   - `ata-Intenso_SSD_Sata_III_2026071600272`: 120 GB, ext4, Label `daten`, eingehängt
     unter `/data` (`storage.nix`). ComfyUI nutzt `/data/comfyui` direkt, Ollama per
     Bind-Mount `/data/ollama` → `/var/lib/private/ollama` (Ollama nutzt
-    `DynamicUser`, `/var/lib/ollama` ist nur ein Link). Alles `nofail`, die Dienste haben
+    `DynamicUser`, `/var/lib/ollama` ist nur ein Link). Podman-Images (rootful, ComfyUI ~25 GB)
+    liegen unter `/data/containers/storage` (`graphroot`). Alles `nofail`, die Dienste haben
     `RequiresMountsFor`. Beim Kopieren von Ollama-Daten `rsync --numeric-ids` verwenden.
 - **Ollama** (`llama.nix`): Port 11434, `OLLAMA_CONTEXT_LENGTH = 32768` (Standard 4096 war
   zu klein für opencode). Modelle aus `loadModels`.
